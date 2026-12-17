@@ -108,5 +108,18 @@ const hi = {
   'Update my location': 'मेरी लोकेशन अपडेट करें', 'Profile updated': 'प्रोफ़ाइल अपडेट हुई', 'KaamSetu user': 'कामसेतु यूज़र', '{n} ratings': '{n} रेटिंग', 'Jobs done': 'पूरे काम', 'Close editor': 'एडिटर बंद करें', 'Edit profile': 'प्रोफ़ाइल बदलें',
   'Save changes': 'बदलाव सेव करें', 'Add your name': 'अपना नाम जोड़ें', 'About KaamSetu': 'कामसेतु के बारे में', 'Your phone number is shared with the other person only while a job is active.': 'आपका फ़ोन नंबर दूसरे व्यक्ति को सिर्फ़ काम चालू रहने तक दिखता है।', 'Log out': 'लॉग आउट',
   'Ramesh is on the way': 'रमेश रास्ते में हैं',
+
+  // customer onboarding
+  'Step 1 of 1 · Your details': 'चरण 1/1 · आपकी जानकारी', 'Complete your profile': 'अपनी प्रोफ़ाइल पूरी करें',
+  'Tell us your name and address once so booking a mistri takes one tap.': 'एक बार अपना नाम और पता बताएं ताकि मिस्त्री बुक करना बस एक टैप में हो।',
+  'Full name': 'पूरा नाम', 'e.g. Rahul Sharma': 'जैसे राहुल शर्मा', 'Pin your location': 'अपनी लोकेशन पिन करें',
+  'Auto-fills your area for faster bookings.': 'जल्दी बुकिंग के लिए आपका इलाका अपने आप भरता है।', Detect: 'खोजें',
+  'Location detected. Check or edit your address below.': 'लोकेशन मिल गई। नीचे अपना पता जांचें या बदलें।',
+  'Full address': 'पूरा पता', 'House/Flat no., street, landmark': 'मकान/फ़्लैट नंबर, गली, पहचान',
+  'Flat 204, Shanti Nagar, Near Metro Gate 2': 'फ़्लैट 204, शांति नगर, मेट्रो गेट 2 के पास',
+  'PIN code': 'पिन कोड', 'City / Area': 'शहर / इलाका', 'New Delhi': 'नई दिल्ली',
+  'Save and continue': 'सेव करें और आगे बढ़ें', 'Enter your full name.': 'अपना पूरा नाम डालें।',
+  'Enter your full address (house/flat, street, landmark).': 'अपना पूरा पता डालें (मकान/फ़्लैट, गली, पहचान)।',
+  'Enter a valid 6-digit PIN code.': 'सही 6 अंकों का पिन कोड डालें।',
 };
 export default hi;

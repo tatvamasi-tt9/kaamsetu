@@ -76,7 +76,9 @@ const serializeUser = async (user) => {
   }
   return {
     id: user._id, mobileNo: user.mobileNo, name: user.name, role: user.role,
-    profileCompleted: user.profileCompleted, workerProfile,
+    profileCompleted: user.profileCompleted,
+    address: user.address?.line || user.address?.pincode ? user.address : null,
+    workerProfile,
   };
 };
 

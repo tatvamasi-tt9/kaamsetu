@@ -8,22 +8,28 @@ import { CATEGORIES, DEFAULT_CENTER, categoryById } from '../../lib/constants';
 import { geoErrorKey, getPosition, reverseGeocode } from '../../lib/geo';
 import { rupees } from '../../lib/format';
 import { useI18n } from '../../lib/i18n';
+import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 
 const SpeechRecognition = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 
 export default function Book() {
   const { t, lang } = useI18n();
+  const { user } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
+
+  const savedCenter = user?.address?.latitude != null && user?.address?.longitude != null
+    ? [user.address.latitude, user.address.longitude]
+    : DEFAULT_CENTER;
 
   const [category, setCategory] = useState('Plumber');
   const [description, setDescription] = useState('');
   const [budget, setBudget] = useState(categoryById('Plumber').hint);
   const budgetTouched = useRef(false);
-  const [pos, setPos] = useState({ lat: DEFAULT_CENTER[0], lng: DEFAULT_CENTER[1] });
+  const [pos, setPos] = useState({ lat: savedCenter[0], lng: savedCenter[1] });
   const [focus, setFocus] = useState(null);
-  const [address, setAddress] = useState('');
+  const [address, setAddress] = useState(user?.address?.line || '');
   const [addressLoading, setAddressLoading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [geoNotice, setGeoNotice] = useState('');
@@ -123,7 +129,7 @@ export default function Book() {
     <MapScreen
       renderMap={(pad) => (
         <MapView
-          className="h-full" center={DEFAULT_CENTER} zoom={14} markers={markers} focus={focus} bottomPadding={pad} centerPin pinLifted={dragging}
+          className="h-full" center={savedCenter} zoom={14} markers={markers} focus={focus} bottomPadding={pad} centerPin pinLifted={dragging}
           onMoveStart={() => setDragging(true)}
           onMoveEnd={({ lat, lng }) => { setDragging(false); setPos({ lat, lng }); }}
         />

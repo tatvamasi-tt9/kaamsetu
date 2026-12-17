@@ -22,6 +22,13 @@ const UserSchema = new Schema({
     type: Boolean,
     default: false
   },
+  address: {
+    line: { type: String, trim: true, default: '' },
+    pincode: { type: String, trim: true, default: '' },
+    city: { type: String, trim: true, default: '' },
+    latitude: { type: Number, default: null },
+    longitude: { type: Number, default: null }
+  },
   workerProfile: {
     categories: {
       type: [String],

@@ -14,6 +14,9 @@ export default function Account() {
   const toast = useToast();
   const navigate = useNavigate();
   const [name, setName] = useState(user?.name || '');
+  const [line, setLine] = useState(user?.address?.line || '');
+  const [pincode, setPincode] = useState(user?.address?.pincode || '');
+  const [city, setCity] = useState(user?.address?.city || '');
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState(false);
   const isWorker = user?.role === 'worker';
@@ -23,7 +26,15 @@ export default function Account() {
     e.preventDefault();
     setSaving(true);
     try {
-      const { user: next } = await api.patch('/auth/profile', { name });
+      const { user: next } = await api.patch('/auth/profile', {
+        name,
+        address: {
+          line: line.trim(),
+          pincode: pincode.trim(),
+          city: city.trim(),
+          ...(user?.address?.latitude != null ? { latitude: user.address.latitude, longitude: user.address.longitude } : {}),
+        },
+      });
       updateUser(next); toast.ok(t('Saved'));
     } catch (err) { toast.error(err.message); } finally { setSaving(false); }
   }
@@ -70,7 +81,12 @@ export default function Account() {
         <Card className="p-5">
           <form onSubmit={saveName} className="space-y-3">
             <Field label={t('Your name')} htmlFor="acc-name"><input id="acc-name" className={inputClass} value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder={t('Add your name')} /></Field>
-            <Button type="submit" loading={saving} disabled={name.trim().length < 2 || name.trim() === user?.name} className="w-full">{t('Save')}</Button>
+            <Field label={t('Full address')} htmlFor="acc-addr"><input id="acc-addr" className={inputClass} value={line} onChange={(e) => setLine(e.target.value)} maxLength={240} placeholder={t('House/Flat no., street, landmark')} /></Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label={t('PIN code')} htmlFor="acc-pin"><input id="acc-pin" inputMode="numeric" maxLength={6} className={inputClass} value={pincode} onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="110001" /></Field>
+              <Field label={t('City / Area')} htmlFor="acc-city"><input id="acc-city" className={inputClass} value={city} onChange={(e) => setCity(e.target.value)} maxLength={80} placeholder={t('New Delhi')} /></Field>
+            </div>
+            <Button type="submit" loading={saving} disabled={name.trim().length < 2 || line.trim().length < 3 || !/^\d{6}$/.test(pincode.trim())} className="w-full">{t('Save')}</Button>
           </form>
         </Card>
       )}

@@ -8,6 +8,7 @@ import Landing from './pages/Landing';
 import Login from './pages/Login';
 
 const Book = lazy(() => import('./pages/customer/Book'));
+const CustomerOnboarding = lazy(() => import('./pages/customer/Onboarding'));
 const Trip = lazy(() => import('./pages/customer/Trip'));
 const Activity = lazy(() => import('./pages/customer/Activity'));
 const Account = lazy(() => import('./pages/Account'));
@@ -29,6 +30,8 @@ function RequireRole({ role }) {
   if (isLoading) return <FullScreenLoader />;
   if (!user) return <Navigate to="/login" replace state={{ from: location }} />;
   if (user.role !== role) return <Navigate to={homeFor(user)} replace />;
+  if (role === 'customer' && !user.profileCompleted && location.pathname !== '/onboarding') return <Navigate to="/onboarding" replace />;
+  if (role === 'customer' && user.profileCompleted && location.pathname === '/onboarding') return <Navigate to="/home" replace />;
   if (role === 'worker' && !user.profileCompleted && location.pathname !== '/worker/onboarding') return <Navigate to="/worker/onboarding" replace />;
   if (role === 'worker' && user.profileCompleted && location.pathname === '/worker/onboarding') return <Navigate to="/worker" replace />;
   return <Outlet />;
@@ -54,6 +57,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
 
         <Route element={<RequireRole role="customer" />}>
+          <Route path="/onboarding" element={<CustomerOnboarding />} />
           <Route path="/home" element={<CustomerLayout />}>
             <Route index element={<Book />} />
             <Route path="trip/:jobId" element={<Trip />} />

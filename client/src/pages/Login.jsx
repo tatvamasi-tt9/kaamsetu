@@ -6,7 +6,10 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useI18n } from '../lib/i18n';
 
-export const homeFor = (user) => (user.role === 'worker' ? (user.profileCompleted ? '/worker' : '/worker/onboarding') : '/home');
+export const homeFor = (user) => {
+  if (user.role === 'worker') return user.profileCompleted ? '/worker' : '/worker/onboarding';
+  return user.profileCompleted ? '/home' : '/onboarding';
+};
 
 export default function Login() {
   const { t } = useI18n();
