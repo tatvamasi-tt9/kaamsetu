@@ -121,5 +121,12 @@ const hi = {
   'Save and continue': 'सेव करें और आगे बढ़ें', 'Enter your full name.': 'अपना पूरा नाम डालें।',
   'Enter your full address (house/flat, street, landmark).': 'अपना पूरा पता डालें (मकान/फ़्लैट, गली, पहचान)।',
   'Enter a valid 6-digit PIN code.': 'सही 6 अंकों का पिन कोड डालें।',
+  'Pin your address on map': 'नक्शे पर अपना पता पिन करें',
+  'Drag the map to pinpoint your exact location.': 'सही जगह पिन करने के लिए नक्शा खिसकाएं।',
+  'Location detected. Drag the map to fine-tune the pin.': 'लोकेशन मिल गई। पिन को सही जगह लाने के लिए नक्शा खिसकाएं।',
+  'Location source': 'लोकेशन का विकल्प', 'Saved address': 'सेव किया पता', 'Current location': 'मौजूदा लोकेशन',
+  'Other address': 'अन्य पता', 'Detecting…': 'खोज रहे हैं…',
+  'Enter address or drag the map pin': 'पता लिखें या नक्शे पर पिन खिसकाएं',
+  'Drag the map so the pin sits on the exact spot.': 'नक्शा खिसकाएं ताकि पिन बिल्कुल सही जगह पर रहे।',
 };
 export default hi;

@@ -19,17 +19,23 @@ export default function Book() {
   const toast = useToast();
   const navigate = useNavigate();
 
-  const savedCenter = user?.address?.latitude != null && user?.address?.longitude != null
-    ? [user.address.latitude, user.address.longitude]
-    : DEFAULT_CENTER;
+  const hasSaved = user?.address?.latitude != null && user?.address?.longitude != null;
+  const savedCenter = useMemo(
+    () => (hasSaved ? [user.address.latitude, user.address.longitude] : DEFAULT_CENTER),
+    [hasSaved, user?.address?.latitude, user?.address?.longitude],
+  );
+  const savedAddressText = [user?.address?.line, user?.address?.city, user?.address?.pincode].filter(Boolean).join(', ');
 
+  const [locMode, setLocMode] = useState(hasSaved ? 'saved' : 'current');
   const [category, setCategory] = useState('Plumber');
   const [description, setDescription] = useState('');
   const [budget, setBudget] = useState(categoryById('Plumber').hint);
   const budgetTouched = useRef(false);
   const [pos, setPos] = useState({ lat: savedCenter[0], lng: savedCenter[1] });
   const [focus, setFocus] = useState(null);
-  const [address, setAddress] = useState(user?.address?.line || '');
+  const [address, setAddress] = useState(hasSaved ? savedAddressText : '');
+  const [customAddressTouched, setCustomAddressTouched] = useState(false);
+  const skipGeocode = useRef(hasSaved);
   const [addressLoading, setAddressLoading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [geoNotice, setGeoNotice] = useState('');
@@ -55,6 +61,9 @@ export default function Book() {
     setLocating(true);
     try {
       const p = await getPosition();
+      skipGeocode.current = false;
+      setCustomAddressTouched(false);
+      setLocMode('current');
       setPos({ lat: p.latitude, lng: p.longitude });
       setFocus({ lat: p.latitude, lng: p.longitude, zoom: 16, key: Date.now() });
       setGeoNotice('');
@@ -66,17 +75,39 @@ export default function Book() {
     }
   }, [t, toast]);
 
-  useEffect(() => { locateMe(true); }, [locateMe]);
+  useEffect(() => {
+    if (!hasSaved) locateMe(true);
+  }, [hasSaved, locateMe]);
+
+  function useSavedAddress() {
+    if (!hasSaved) return;
+    skipGeocode.current = true;
+    setCustomAddressTouched(false);
+    setLocMode('saved');
+    setGeoNotice('');
+    setAddress(savedAddressText);
+    setPos({ lat: savedCenter[0], lng: savedCenter[1] });
+    setFocus({ lat: savedCenter[0], lng: savedCenter[1], zoom: 16, key: Date.now() });
+  }
+
+  function useOtherAddress() {
+    skipGeocode.current = false;
+    setCustomAddressTouched(false);
+    setLocMode('other');
+    setGeoNotice('');
+  }
 
   // Address for the pin, debounced so we don't hit the geocoder on every drag frame.
   useEffect(() => {
+    if (skipGeocode.current || customAddressTouched) return undefined;
     setAddressLoading(true);
     const id = setTimeout(async () => {
-      setAddress(await reverseGeocode(pos.lat, pos.lng, lang));
+      const resolved = await reverseGeocode(pos.lat, pos.lng, lang);
+      if (resolved) setAddress(resolved);
       setAddressLoading(false);
     }, 500);
     return () => clearTimeout(id);
-  }, [pos.lat, pos.lng, lang]);
+  }, [pos.lat, pos.lng, lang, customAddressTouched]);
 
   // Nearby availability for the chosen trade.
   useEffect(() => {
@@ -129,9 +160,16 @@ export default function Book() {
     <MapScreen
       renderMap={(pad) => (
         <MapView
-          className="h-full" center={savedCenter} zoom={14} markers={markers} focus={focus} bottomPadding={pad} centerPin pinLifted={dragging}
+          className="h-full" center={savedCenter} zoom={hasSaved ? 16 : 14} markers={markers} focus={focus} bottomPadding={pad} centerPin pinLifted={dragging}
           onMoveStart={() => setDragging(true)}
-          onMoveEnd={({ lat, lng }) => { setDragging(false); setPos({ lat, lng }); }}
+          onMoveEnd={({ lat, lng, fromUser }) => {
+            setDragging(false);
+            if (fromUser) {
+              skipGeocode.current = false;
+              setLocMode('other');
+            }
+            setPos({ lat, lng });
+          }}
         />
       )}
       overlay={(
@@ -153,14 +191,45 @@ export default function Book() {
           </Link>
         )}
 
-        <section aria-label={t('Job location')} className="flex items-start gap-3 rounded-2xl border border-line bg-paper p-3.5">
-          <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-600 text-white"><Icon name="pin" size={18} /></span>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('Job location')}</p>
-            <p className="mt-0.5 line-clamp-2 min-h-[1.25rem] text-[15px] font-semibold leading-snug">
-              {dragging || addressLoading ? <span className="text-muted">{t('Finding address…')}</span> : address || t('Move the map to set the exact spot')}
-            </p>
-            <p className="mt-0.5 text-xs text-muted">{t('Drag the map so the pin sits on your doorstep.')}</p>
+        <section aria-label={t('Job location')} className="space-y-3 rounded-2xl border border-line bg-paper p-3.5">
+          <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t('Location source')}>
+            {hasSaved && (
+              <button type="button" role="radio" aria-checked={locMode === 'saved'} onClick={useSavedAddress}
+                className={cx('rounded-full border px-3 py-1.5 text-xs font-bold transition-colors',
+                  locMode === 'saved' ? 'border-brand-600 bg-brand-600 text-white' : 'border-line bg-white text-ink-2 hover:bg-sand')}>
+                {t('Saved address')}
+              </button>
+            )}
+            <button type="button" role="radio" aria-checked={locMode === 'current'} onClick={() => locateMe(false)} disabled={locating}
+              className={cx('rounded-full border px-3 py-1.5 text-xs font-bold transition-colors',
+                locMode === 'current' ? 'border-brand-600 bg-brand-600 text-white' : 'border-line bg-white text-ink-2 hover:bg-sand')}>
+              {locating ? t('Detecting…') : t('Current location')}
+            </button>
+            <button type="button" role="radio" aria-checked={locMode === 'other'} onClick={useOtherAddress}
+              className={cx('rounded-full border px-3 py-1.5 text-xs font-bold transition-colors',
+                locMode === 'other' ? 'border-brand-600 bg-brand-600 text-white' : 'border-line bg-white text-ink-2 hover:bg-sand')}>
+              {t('Other address')}
+            </button>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-600 text-white"><Icon name="pin" size={18} /></span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('Job location')}</p>
+              {locMode === 'other' ? (
+                <input
+                  value={address}
+                  onChange={(e) => { setCustomAddressTouched(true); setAddress(e.target.value); }}
+                  maxLength={240}
+                  placeholder={t('Enter address or drag the map pin')}
+                  className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm font-medium outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+                />
+              ) : (
+                <p className="mt-0.5 line-clamp-2 min-h-[1.25rem] text-[15px] font-semibold leading-snug">
+                  {dragging || addressLoading ? <span className="text-muted">{t('Finding address…')}</span> : address || t('Move the map to set the exact spot')}
+                </p>
+              )}
+              <p className="mt-1 text-xs text-muted">{t('Drag the map so the pin sits on the exact spot.')}</p>
+            </div>
           </div>
         </section>
         {geoNotice && <Notice tone="warn">{geoNotice}</Notice>}

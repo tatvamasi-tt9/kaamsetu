@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LanguageToggle } from '../../components/AppShell';
 import MapView from '../../components/map/MapView';
-import { Button, Field, Icon, Logo, Notice, inputClass } from '../../components/ui';
+import { Button, Field, Logo, Notice, inputClass } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../lib/api';
+import { DEFAULT_CENTER } from '../../lib/constants';
 import { geoErrorKey, getPosition, reverseGeocode } from '../../lib/geo';
 import { useI18n } from '../../lib/i18n';
 
@@ -13,24 +14,21 @@ export default function CustomerOnboarding() {
   const navigate = useNavigate();
   const { user, updateUser } = useAuth();
 
+  const initialLoc = user?.address?.latitude != null && user?.address?.longitude != null
+    ? { latitude: user.address.latitude, longitude: user.address.longitude }
+    : { latitude: DEFAULT_CENTER[0], longitude: DEFAULT_CENTER[1] };
+
   const [name, setName] = useState(user?.name || '');
   const [line, setLine] = useState(user?.address?.line || '');
   const [pincode, setPincode] = useState(user?.address?.pincode || '');
   const [city, setCity] = useState(user?.address?.city || '');
-  const [loc, setLoc] = useState(
-    user?.address?.latitude != null && user?.address?.longitude != null
-      ? { latitude: user.address.latitude, longitude: user.address.longitude }
-      : null,
-  );
+  const [loc, setLoc] = useState(initialLoc);
+  const [focus, setFocus] = useState(null);
+  const [dragging, setDragging] = useState(false);
   const [locating, setLocating] = useState(false);
   const [locMsg, setLocMsg] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-
-  const mapMarkers = useMemo(
-    () => (loc ? [{ id: 'me', type: 'me', lat: loc.latitude, lng: loc.longitude }] : []),
-    [loc],
-  );
 
   async function detectLocation() {
     setLocating(true);
@@ -38,17 +36,31 @@ export default function CustomerOnboarding() {
     try {
       const p = await getPosition();
       setLoc({ latitude: p.latitude, longitude: p.longitude });
+      setFocus({ lat: p.latitude, lng: p.longitude, zoom: 16, key: Date.now() });
       const detected = await reverseGeocode(p.latitude, p.longitude, lang);
       if (detected) {
         if (!line.trim()) setLine(detected);
         const parts = detected.split(',').map((s) => s.trim()).filter(Boolean);
         if (!city.trim() && parts.length > 1) setCity(parts[parts.length - 1]);
       }
-      setLocMsg(t('Location detected. Check or edit your address below.'));
+      setLocMsg(t('Location detected. Drag the map to fine-tune the pin.'));
     } catch (e) {
       setLocMsg(t(geoErrorKey(e)));
     } finally {
       setLocating(false);
+    }
+  }
+
+  async function handlePinMove({ lat, lng, fromUser }) {
+    setDragging(false);
+    setLoc({ latitude: lat, longitude: lng });
+    if (fromUser && !line.trim()) {
+      const detected = await reverseGeocode(lat, lng, lang);
+      if (detected) {
+        setLine(detected);
+        const parts = detected.split(',').map((s) => s.trim()).filter(Boolean);
+        if (!city.trim() && parts.length > 1) setCity(parts[parts.length - 1]);
+      }
     }
   }
 
@@ -75,7 +87,8 @@ export default function CustomerOnboarding() {
           line: line.trim(),
           pincode: pincode.trim(),
           city: city.trim(),
-          ...(loc ? { latitude: loc.latitude, longitude: loc.longitude } : {}),
+          latitude: loc.latitude,
+          longitude: loc.longitude,
         },
       });
       updateUser(next);
@@ -118,24 +131,26 @@ export default function CustomerOnboarding() {
             <div className="rounded-2xl border border-line bg-paper p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold">{t('Pin your location')}</p>
-                  <p className="text-xs text-muted">{t('Auto-fills your area for faster bookings.')}</p>
+                  <p className="text-sm font-bold">{t('Pin your address on map')}</p>
+                  <p className="text-xs text-muted">{t('Drag the map to pinpoint your exact location.')}</p>
                 </div>
                 <Button type="button" variant="secondary" size="sm" loading={locating} onClick={detectLocation} icon="locate">
                   {t('Detect')}
                 </Button>
               </div>
               {locMsg && <p className="mt-2 text-xs font-medium text-brand-700">{locMsg}</p>}
-              {loc && (
-                <div className="mt-3 h-36 overflow-hidden rounded-xl border border-line">
-                  <MapView
-                    className="h-full"
-                    center={[loc.latitude, loc.longitude]}
-                    focus={{ lat: loc.latitude, lng: loc.longitude, zoom: 16, key: `${loc.latitude},${loc.longitude}` }}
-                    markers={mapMarkers}
-                  />
-                </div>
-              )}
+              <div className="mt-3 h-48 overflow-hidden rounded-xl border border-line">
+                <MapView
+                  className="h-full"
+                  center={[initialLoc.latitude, initialLoc.longitude]}
+                  zoom={15}
+                  focus={focus}
+                  centerPin
+                  pinLifted={dragging}
+                  onMoveStart={() => setDragging(true)}
+                  onMoveEnd={handlePinMove}
+                />
+              </div>
             </div>
 
             <Field label={t('Full address')} htmlFor="c-address" hint={t('House/Flat no., street, landmark')}>

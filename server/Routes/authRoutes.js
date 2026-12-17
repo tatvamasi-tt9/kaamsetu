@@ -23,7 +23,7 @@ router.get('/me', authenticate, async (req, res) => {
   return res.status(200).json({ success: true, authenticated: true, user: await serializeUser(user) });
 });
 
-function parseAddress(body = {}) {
+function parseAddress(body = {}, requireCoords = false) {
   const raw = body.address && typeof body.address === 'object' ? body.address : body;
   const line = typeof raw.line === 'string' ? raw.line.trim().slice(0, 240) : '';
   const pincode = typeof raw.pincode === 'string' ? raw.pincode.trim() : '';
@@ -32,6 +32,9 @@ function parseAddress(body = {}) {
   const lng = raw.longitude != null && raw.longitude !== '' ? Number(raw.longitude) : null;
   if (line.length < 3) return { error: 'Enter your full address (at least 3 characters)' };
   if (!/^\d{6}$/.test(pincode)) return { error: 'Enter a valid 6-digit PIN code' };
+  if (requireCoords && (lat == null || lng == null)) {
+    return { error: 'Pinpoint your address location on the map' };
+  }
   if ((lat != null || lng != null) && (!validLat(lat) || !validLng(lng))) {
     return { error: 'Invalid location coordinates' };
   }
@@ -43,7 +46,7 @@ router.post('/onboarding', authenticate, async (req, res) => {
   if (name.length < 2 || name.length > 80) {
     return res.status(400).json({ success: false, message: 'Enter your full name (2 to 80 characters)' });
   }
-  const parsed = parseAddress(req.body);
+  const parsed = parseAddress(req.body, true);
   if (parsed.error) return res.status(400).json({ success: false, message: parsed.error });
 
   const user = await User.findByIdAndUpdate(
