@@ -1,0 +1,112 @@
+// Hindi translations. Key = the English text used in the UI.
+const hi = {
+  // trades
+  Plumber: 'प्लंबर', Electrician: 'इलेक्ट्रीशियन', Carpenter: 'बढ़ई', Painter: 'पेंटर', Mason: 'राजमिस्त्री', Welder: 'वेल्डर', Cleaner: 'सफाईकर्मी', Helper: 'मज़दूर / हेल्पर',
+  'Tap is leaking': 'नल टपक रहा है', 'Blocked drain': 'नाली जाम है', 'Install a water tank': 'पानी की टंकी लगवानी है', 'Toilet flush not working': 'टॉयलेट फ्लश नहीं चल रहा',
+  'Fan not working': 'पंखा नहीं चल रहा', 'Switchboard sparking': 'स्विचबोर्ड में चिंगारी', 'Install tube lights': 'ट्यूबलाइट लगवानी है', 'Power cut in one room': 'एक कमरे की बिजली गई है',
+  'Door will not close': 'दरवाज़ा बंद नहीं होता', 'Fix a bed frame': 'पलंग ठीक करना है', 'Make a small shelf': 'छोटी अलमारी/शेल्फ बनवानी है', 'Repair a window': 'खिड़की ठीक करनी है',
+  'Paint one room': 'एक कमरा पेंट करना है', 'Touch up the walls': 'दीवारों की टच-अप', 'Fix damp patches': 'सीलन ठीक करनी है', 'Paint a gate': 'गेट पेंट करना है',
+  'Repair broken tiles': 'टूटी टाइलें ठीक करनी हैं', 'Fix a wall crack': 'दीवार की दरार भरनी है', 'Build a small wall': 'छोटी दीवार बनानी है', 'Floor levelling': 'फर्श बराबर करना है',
+  'Repair a gate': 'गेट ठीक करना है', 'Make a grill': 'ग्रिल बनवानी है', 'Weld a broken frame': 'टूटा फ्रेम वेल्ड करना है', 'Fix a shed roof': 'शेड की छत ठीक करनी है',
+  'Deep clean kitchen': 'किचन की गहरी सफाई', 'Clean bathroom': 'बाथरूम की सफाई', 'Full house cleaning': 'पूरे घर की सफाई', 'Water tank cleaning': 'पानी की टंकी की सफाई',
+  'Shift furniture': 'फर्नीचर शिफ्ट करना है', 'Load and unload goods': 'सामान चढ़ाना-उतारना है', 'Help with construction': 'निर्माण कार्य में मदद', 'Daily labour for the day': 'दिन भर की मज़दूरी',
+
+  // generic UI
+  Close: 'बंद करें', Confirm: 'पक्का करें', 'Keep it': 'रहने दें', 'Go back': 'वापस जाएं', Back: 'वापस', Call: 'कॉल', Chat: 'चैट', Send: 'भेजें', Save: 'सेव करें', Saved: 'सेव हो गया',
+  Done: 'हो गया', Skip: 'छोड़ें', 'Load more': 'और दिखाएं', All: 'सभी', Active: 'चालू', Completed: 'पूरे हुए', Cancelled: 'रद्द', Filter: 'फ़िल्टर', Live: 'लाइव', Total: 'कुल', Today: 'आज',
+  Online: 'ऑनलाइन', Offline: 'ऑफ़लाइन', Language: 'भाषा', Profile: 'प्रोफ़ाइल', Home: 'होम', Jobs: 'काम', Earnings: 'कमाई', Book: 'बुक करें', Activity: 'गतिविधि',
+  Customer: 'ग्राहक', Mistri: 'मिस्त्री', 'Mistri / Worker': 'मिस्त्री / कारीगर', min: 'मिनट', away: 'दूर', Years: 'साल', Distance: 'दूरी', 'You earn': 'आपकी कमाई', Services: 'सेवाएं',
+  'Reconnecting… live updates are paused': 'दोबारा जुड़ रहे हैं… लाइव अपडेट रुके हैं', 'Connecting…': 'जुड़ रहे हैं…', 'Worker app': 'वर्कर ऐप', 'Back to home': 'होम पर जाएं',
+  'Could not send message': 'मैसेज नहीं भेजा जा सका', 'Chat with {name}': '{name} से चैट', 'No messages yet. Say hello 👋': 'अभी कोई मैसेज नहीं। नमस्ते कहें 👋', 'Chat is closed for this job.': 'इस काम की चैट बंद हो गई है।', 'Type a message': 'मैसेज लिखें',
+
+  // landing
+  'How it works': 'कैसे काम करता है', 'For mistris': 'मिस्त्रियों के लिए', FAQ: 'सवाल-जवाब', 'Log in': 'लॉग इन', 'Mistri at your door in minutes': 'मिनटों में मिस्त्री आपके दरवाज़े पर',
+  'Skilled hands for every job at home.': 'घर के हर काम के लिए हुनरमंद हाथ।', 'Book a plumber, electrician, carpenter or helper the way you book a ride. See them coming on the map and pay cash when the work is done.': 'प्लंबर, इलेक्ट्रीशियन, बढ़ई या हेल्पर को वैसे ही बुक करें जैसे राइड बुक करते हैं। नक्शे पर उन्हें आते देखें और काम होने पर नकद दें।',
+  'Book a mistri': 'मिस्त्री बुक करें', 'Earn as a mistri': 'मिस्त्री बनकर कमाएं', 'Live tracking': 'लाइव ट्रैकिंग', 'PIN-verified start': 'PIN से काम शुरू', 'Pay after the job': 'काम के बाद भुगतान',
+  'Every trade you need': 'हर ज़रूरत का कारीगर', 'From a leaking tap to a full repaint, there is a mistri for it.': 'टपकते नल से लेकर पूरी पुताई तक, हर काम के लिए मिस्त्री है।',
+  'How KaamSetu works': 'कामसेतु कैसे काम करता है', 'Built for trust': 'भरोसे के लिए बना', 'Are you a mistri or worker?': 'क्या आप मिस्त्री या कारीगर हैं?',
+  'Stop waiting at the chowk. Go online, get job requests near you, and keep every rupee you earn. No joining fee.': 'चौराहे पर इंतज़ार बंद करें। ऑनलाइन आएं, अपने पास के काम पाएं और कमाया हर रुपया अपने पास रखें। कोई जॉइनिंग फीस नहीं।',
+  'Start earning': 'कमाना शुरू करें', 'Questions, answered': 'आपके सवाल, हमारे जवाब', 'Made for India’s skilled workers.': 'भारत के हुनरमंद कामगारों के लिए बना।',
+  'Jobs come to your phone': 'काम सीधे आपके फ़ोन पर', 'You see the price before you accept': 'स्वीकार करने से पहले दाम दिखता है', 'Cash in hand after every job': 'हर काम के बाद नकद हाथ में',
+  'Tell us the work': 'काम बताएं', 'Pick a trade, describe the job and drop the pin at your door. Set the price you are happy to pay.': 'कारीगर चुनें, काम बताएं और अपने दरवाज़े पर पिन लगाएं। अपनी पसंद का दाम तय करें।',
+  'A mistri accepts': 'मिस्त्री स्वीकार करता है', 'We ping the nearest available mistris. The first to accept is assigned to you in seconds.': 'हम सबसे पास के खाली मिस्त्रियों को सूचना भेजते हैं। जो पहले स्वीकार करे, वह सेकंडों में आपको मिल जाता है।',
+  'Track and verify': 'ट्रैक करें और जांचें', 'Watch them arrive live on the map. Share your 4-digit PIN to start, then pay cash when it is done.': 'नक्शे पर उन्हें आते देखें। काम शुरू करने के लिए 4 अंकों का PIN बताएं, और काम पूरा होने पर नकद दें।',
+  'See your mistri moving on the map with a running ETA.': 'अपने मिस्त्री को नक्शे पर चलते और पहुंचने का समय देखें।',
+  'Work begins only when you share your secret PIN with the right person.': 'काम तभी शुरू होता है जब आप अपना गुप्त PIN सही व्यक्ति को बताते हैं।',
+  'You set the price': 'दाम आप तय करें', 'No surprise bills. Pay the agreed amount in cash after the job.': 'कोई छुपा खर्च नहीं। तय रकम काम के बाद नकद दें।',
+  'Chat and call': 'चैट और कॉल', 'Message or call your mistri directly while the job is on.': 'काम के दौरान अपने मिस्त्री को सीधे मैसेज या कॉल करें।',
+  'Ratings that matter': 'काम की रेटिंग', 'Rate every job so good work gets noticed and rewarded.': 'हर काम को रेट करें ताकि अच्छे काम की कद्र हो।',
+  'Hindi and English': 'हिंदी और अंग्रेज़ी', 'The whole app works in the language you are comfortable with.': 'पूरा ऐप आपकी पसंद की भाषा में चलता है।',
+  'How do I pay?': 'भुगतान कैसे करूं?', 'You pay the agreed amount in cash directly to the mistri once the work is done. Online payments are coming later.': 'काम पूरा होने पर तय रकम सीधे मिस्त्री को नकद दें। ऑनलाइन भुगतान जल्द आएगा।',
+  'What if nobody accepts my request?': 'अगर कोई मेरी रिक्वेस्ट स्वीकार न करे तो?', 'We keep searching for a couple of minutes. If no one is free, you can search again or raise your offer to attract someone.': 'हम कुछ मिनट तक खोजते रहते हैं। कोई खाली न हो तो दोबारा खोजें या दाम बढ़ाएं।',
+  'What is the start PIN?': 'स्टार्ट PIN क्या है?', 'When a mistri accepts, you get a 4-digit PIN. Share it only when they reach you. It confirms the right person has arrived and the job can begin.': 'मिस्त्री के स्वीकार करते ही आपको 4 अंकों का PIN मिलता है। इसे तभी बताएं जब वे पहुंच जाएं। इससे पक्का होता है कि सही व्यक्ति आया है।',
+  'Can I cancel?': 'क्या मैं रद्द कर सकता हूं?', 'Yes, any time before the work starts. If the mistri cancels, we automatically look for someone else for you.': 'हां, काम शुरू होने से पहले कभी भी। मिस्त्री रद्द करे तो हम अपने आप दूसरा खोजते हैं।',
+  'How do I earn as a mistri?': 'मिस्त्री के तौर पर कैसे कमाऊं?', 'Create a free profile, pick your trades and go online. Nearby job requests arrive on your phone. Accept, reach the customer, finish the job and collect your cash.': 'मुफ़्त प्रोफ़ाइल बनाएं, अपना काम चुनें और ऑनलाइन आएं। पास के काम फ़ोन पर आएंगे। स्वीकार करें, ग्राहक तक पहुंचें, काम पूरा करें और नकद लें।',
+
+  // login
+  'Enter a valid 10-digit mobile number.': 'सही 10 अंकों का मोबाइल नंबर डालें।', 'This number is registered as a mistri, so we opened the mistri app.': 'यह नंबर मिस्त्री के रूप में दर्ज है, इसलिए मिस्त्री ऐप खोला गया।',
+  'This number is registered as a customer, so we opened the customer app.': 'यह नंबर ग्राहक के रूप में दर्ज है, इसलिए ग्राहक ऐप खोला गया।', 'The right mistri, one tap away.': 'सही मिस्त्री, बस एक टैप दूर।',
+  'See who is nearby and track them live': 'देखें कौन पास में है और लाइव ट्रैक करें', 'Fair price you set, paid in cash after the job': 'आपका तय किया दाम, काम के बाद नकद', 'Work starts only with your secret PIN': 'काम सिर्फ़ आपके गुप्त PIN से शुरू होता है',
+  'Welcome to KaamSetu': 'कामसेतु में आपका स्वागत है', 'Log in or create an account with your mobile number.': 'मोबाइल नंबर से लॉग इन करें या खाता बनाएं।', 'I am a': 'मैं हूं', 'Mobile number': 'मोबाइल नंबर',
+  'Continue as mistri': 'मिस्त्री के रूप में आगे बढ़ें', Continue: 'आगे बढ़ें', 'OTP verification is coming soon. For now, just enter your number to continue.': 'OTP सत्यापन जल्द आएगा। अभी आगे बढ़ने के लिए बस अपना नंबर डालें।', 'By continuing you agree to our Terms and Privacy Policy.': 'आगे बढ़कर आप हमारी शर्तों और गोपनीयता नीति से सहमत होते हैं।',
+
+  // booking
+  'Describe the work in a few words.': 'काम को कुछ शब्दों में बताएं।', 'What work do you need?': 'आपको कौन सा काम करवाना है?', 'Pick a trade, describe the job, and a nearby mistri will be on the way.': 'कारीगर चुनें, काम बताएं, और पास का मिस्त्री रास्ते में होगा।',
+  'Your last job needs a quick wrap-up': 'आपके पिछले काम का हिसाब बाकी है', 'You have a request waiting': 'आपकी एक रिक्वेस्ट चल रही है', 'Job location': 'काम की जगह', 'Finding address…': 'पता खोज रहे हैं…',
+  'Move the map to set the exact spot': 'सही जगह के लिए नक्शा खिसकाएं', 'Drag the map so the pin sits on your doorstep.': 'नक्शा खिसकाएं ताकि पिन आपके दरवाज़े पर आए।', Trade: 'कारीगर', 'Tell us about the work': 'काम के बारे में बताएं',
+  'Example: {example}': 'उदाहरण: {example}', 'Stop listening': 'सुनना बंद करें', 'Speak instead': 'बोलकर बताएं', 'Your offer': 'आपका दाम', 'Usually {range}': 'आमतौर पर {range}', Decrease: 'घटाएं', Increase: 'बढ़ाएं',
+  'A higher offer gets accepted faster. You pay the worker in cash after the job.': 'ज़्यादा दाम पर जल्दी स्वीकार होता है। भुगतान काम के बाद नकद करें।', 'Checking who is nearby…': 'पास में कौन है, देख रहे हैं…',
+  '{n} {trade} online nearby · about {m} min away': 'पास में {n} {trade} ऑनलाइन · लगभग {m} मिनट दूर', 'No {trade} online right now — we will keep searching': 'अभी कोई {trade} ऑनलाइन नहीं — हम खोजते रहेंगे',
+  'Request a {trade} · {price}': '{trade} बुलाएं · {price}', 'Work starts only after you share a 4-digit PIN': 'काम 4 अंकों का PIN बताने के बाद ही शुरू होता है', 'Use my current location': 'मेरी मौजूदा लोकेशन लें',
+  'This browser cannot share your location.': 'यह ब्राउज़र आपकी लोकेशन नहीं दे सकता।', 'Location is blocked. Allow it in your browser settings to continue.': 'लोकेशन बंद है। आगे बढ़ने के लिए ब्राउज़र सेटिंग में इसे अनुमति दें।',
+  'Finding your location timed out. Please try again.': 'लोकेशन खोजने में समय लग गया। फिर कोशिश करें।', 'Could not find your location. Please try again.': 'आपकी लोकेशन नहीं मिली। फिर कोशिश करें।',
+
+  // activity & statuses
+  'Your activity': 'आपकी गतिविधि', 'Nothing here yet': 'अभी यहां कुछ नहीं', 'Your requests will show up here once you book a mistri.': 'मिस्त्री बुक करते ही आपकी रिक्वेस्ट यहां दिखेंगी।',
+  'Finding a mistri': 'मिस्त्री खोज रहे हैं', 'No mistri found': 'मिस्त्री नहीं मिला', 'On the way': 'रास्ते में', Arrived: 'पहुंच गए', 'Work in progress': 'काम चल रहा है', 'Cancelled by mistri': 'मिस्त्री ने रद्द किया', Working: 'काम पर',
+
+  // trip
+  'Your mistri cancelled. We are finding someone else.': 'आपके मिस्त्री ने रद्द कर दिया। हम दूसरा खोज रहे हैं।', 'Payment received. Thank you!': 'भुगतान मिल गया। धन्यवाद!', '{name} accepted and is on the way': '{name} ने स्वीकार किया और रास्ते में हैं',
+  '{name} has arrived. Share your PIN to start.': '{name} पहुंच गए। शुरू करने के लिए अपना PIN बताएं।', 'Work has started': 'काम शुरू हो गया', 'Work completed': 'काम पूरा हुआ', 'Cancel request': 'रिक्वेस्ट रद्द करें',
+  'Work has started, so this request can no longer be cancelled.': 'काम शुरू हो चुका है, इसलिए अब रद्द नहीं हो सकता।', 'Why are you cancelling?': 'आप क्यों रद्द कर रहे हैं?', '{name} will be told right away.': '{name} को तुरंत बता दिया जाएगा।',
+  'Finding your {trade}…': 'आपका {trade} खोज रहे हैं…', 'Request sent to {n} nearby mistri(s). The first to accept will come to you.': 'पास के {n} मिस्त्री को रिक्वेस्ट भेजी गई। जो पहले स्वीकार करेगा वह आएगा।',
+  'Looking for available mistris near you…': 'आपके पास खाली मिस्त्री खोज रहे हैं…', 'No mistri is free right now': 'अभी कोई मिस्त्री खाली नहीं है', 'Nobody nearby accepted in time. Try again, or raise your offer to attract someone.': 'पास में किसी ने समय पर स्वीकार नहीं किया। फिर कोशिश करें या दाम बढ़ाएं।',
+  'Search again': 'फिर से खोजें', 'Offer {price} and search again': '{price} देकर फिर खोजें', '{n} jobs': '{n} काम', '{n} job': '{n} काम', 'Tell this PIN to {name} only when they reach you.': 'यह PIN {name} को तभी बताएं जब वे आपके पास पहुंच जाएं।',
+  'Start PIN': 'स्टार्ट PIN', '{name} is on the way': '{name} रास्ते में हैं', '{name} has arrived': '{name} पहुंच गए', 'Since {time}': '{time} से', 'Started at {time}': '{time} पर शुरू', 'Pinned location': 'पिन की गई जगह',
+  'Your offer · pay in cash': 'आपका दाम · नकद भुगतान', 'Cancelled by the mistri': 'मिस्त्री ने रद्द किया', 'Request cancelled': 'रिक्वेस्ट रद्द हुई', 'Book again': 'फिर बुक करें', 'Thanks for your feedback!': 'आपकी राय के लिए धन्यवाद!',
+  'Job completed': 'काम पूरा हुआ', 'Paid in cash. Thank you!': 'नकद भुगतान हुआ। धन्यवाद!', 'Please pay {amount} in cash to {name}. This screen updates when they confirm.': 'कृपया {name} को {amount} नकद दें। उनके पुष्टि करने पर यह स्क्रीन अपने आप बदल जाएगी।',
+  'You rated {name}': 'आपने {name} को रेट किया', 'Rating skipped': 'रेटिंग छोड़ी गई', 'How was {name}?': '{name} का काम कैसा रहा?', 'the mistri': 'मिस्त्री', Rating: 'रेटिंग', 'Add a comment (optional)': 'टिप्पणी जोड़ें (वैकल्पिक)', 'Submit rating': 'रेटिंग भेजें',
+  Confirmed: 'पक्का', 'On time': 'समय पर आए', 'Neat work': 'साफ़ काम', 'Fair price': 'सही दाम', Polite: 'विनम्र', 'Came late': 'देर से आए', 'Poor work': 'काम अच्छा नहीं', 'Asked for more money': 'ज़्यादा पैसे मांगे', Rude: 'बदतमीज़ी',
+  'Changed my mind': 'मन बदल गया', 'Booked by mistake': 'गलती से बुक हुआ', 'Found someone else': 'दूसरा मिल गया', 'Taking too long': 'बहुत देर लग रही है', 'Wrong location': 'गलत जगह', Other: 'अन्य',
+  'I am at the gate': 'मैं गेट पर हूं', 'Please call me': 'कृपया मुझे कॉल करें', 'How long will you take?': 'कितना समय लगेगा?', 'Thank you!': 'धन्यवाद!',
+  'Customer asked me to cancel': 'ग्राहक ने रद्द करने को कहा', 'Cannot find the address': 'पता नहीं मिल रहा', Emergency: 'आपातकाल', 'Vehicle problem': 'गाड़ी की समस्या',
+
+  // worker
+  'Your jobs': 'आपके काम', 'No jobs yet': 'अभी कोई काम नहीं', 'Go online from the Home tab. Jobs you accept will be listed here.': 'होम टैब से ऑनलाइन आएं। आपके स्वीकार किए काम यहां दिखेंगे।', 'Finish your current job first': 'पहले मौजूदा काम पूरा करें',
+  'New job request · {n} more waiting': 'नया काम · {n} और इंतज़ार में', 'New job request': 'नया काम', Decline: 'मना करें', 'Accept job': 'काम स्वीकार करें', 'Centre on me': 'मुझ पर केंद्रित करें',
+  'You are online': 'आप ऑनलाइन हैं', 'Stay on this screen. New jobs near you will pop up with a sound.': 'इसी स्क्रीन पर रहें। पास के नए काम आवाज़ के साथ आएंगे।', 'Go offline': 'ऑफ़लाइन हों', 'You are offline': 'आप ऑफ़लाइन हैं',
+  'Go online to start receiving job requests from customers near you.': 'पास के ग्राहकों की रिक्वेस्ट पाने के लिए ऑनलाइन आएं।', 'Go online': 'ऑनलाइन आएं', 'Jobs today': 'आज के काम', 'Wrong PIN': 'गलत PIN',
+  'Head to the customer': 'ग्राहक के पास जाएं', 'Start the job with the PIN': 'PIN से काम शुरू करें', 'Collect payment': 'भुगतान लें', 'Open in Google Maps': 'गूगल मैप्स में खोलें', 'Ask {name} for the 4-digit PIN': '{name} से 4 अंकों का PIN मांगें',
+  'Start work': 'काम शुरू करें', 'Complete job': 'काम पूरा करें', 'Collect cash from {name}': '{name} से नकद लें', 'Cash received': 'नकद मिल गया', 'Tap only after you have the money in hand.': 'पैसे हाथ में आने के बाद ही दबाएं।',
+  'Cancel this job': 'यह काम रद्द करें', 'The customer cannot cancel now. Take photos of the finished work if you can.': 'अब ग्राहक रद्द नहीं कर सकता। हो सके तो पूरे काम की फ़ोटो लें।', 'Are you at the location?': 'क्या आप जगह पर हैं?',
+  'You look {d} away from the pin. Mark as arrived anyway?': 'आप पिन से {d} दूर दिख रहे हैं। फिर भी पहुंचा हुआ दर्ज करें?', 'Yes, I have arrived': 'हां, मैं पहुंच गया', 'Not yet': 'अभी नहीं', 'Mark the job as completed?': 'काम पूरा दर्ज करें?',
+  'The customer will be asked to pay {amount} in cash.': 'ग्राहक से {amount} नकद देने को कहा जाएगा।', 'Yes, completed': 'हां, पूरा हुआ', 'Did you receive {amount}?': 'क्या आपको {amount} मिले?', 'Yes, cash received': 'हां, नकद मिल गया',
+  'The customer will be told and we will find them another mistri. Frequent cancellations lower your visibility.': 'ग्राहक को बता दिया जाएगा और हम उन्हें दूसरा मिस्त्री खोजेंगे। बार-बार रद्द करने से आपको कम काम दिखेगा।', 'Job cancelled': 'काम रद्द हुआ', "I've arrived": 'मैं पहुंच गया',
+  'I am on my way': 'मैं रास्ते में हूं', 'I have reached': 'मैं पहुंच गया हूं', 'Please share the exact location': 'कृपया सही लोकेशन भेजें', 'Running 5 minutes late': '5 मिनट देर हो रही है',
+  'Step 1 of 1 · Mistri profile': 'चरण 1/1 · मिस्त्री प्रोफ़ाइल', 'Set up your profile': 'अपनी प्रोफ़ाइल बनाएं', 'Customers see this before they accept you. A clear photo and honest details get more jobs.': 'ग्राहक आपको चुनने से पहले यह देखते हैं। साफ़ फ़ोटो और सही जानकारी से ज़्यादा काम मिलता है।',
+  'Save and start earning': 'सेव करें और कमाना शुरू करें', '{n} jobs paid': '{n} काम का भुगतान', 'Last 7 days': 'पिछले 7 दिन', 'All time': 'अब तक', 'This week': 'इस हफ़्ते', 'Daily earnings for the last 7 days': 'पिछले 7 दिनों की रोज़ की कमाई',
+  'Recent payments': 'हाल के भुगतान', 'No payments yet': 'अभी कोई भुगतान नहीं', 'Cash you collect will be listed here.': 'आपके लिए गए नकद यहां दिखेंगे।', 'Payments are in cash, collected directly from customers.': 'भुगतान नकद है, सीधे ग्राहकों से लिया जाता है।',
+  'That job was taken by another mistri': 'वह काम दूसरे मिस्त्री ने ले लिया', 'The customer cancelled that request': 'ग्राहक ने वह रिक्वेस्ट रद्द कर दी', 'The customer cancelled this job': 'ग्राहक ने यह काम रद्द कर दिया',
+  'Turn on location to go online. Customers are matched by distance.': 'ऑनलाइन आने के लिए लोकेशन चालू करें। ग्राहक दूरी के हिसाब से मिलते हैं।', 'Cash recorded. Great work!': 'नकद दर्ज हो गया। बढ़िया काम!',
+
+  // profile form & account
+  'Choose a PNG, JPEG or WebP photo under 1 MB.': '1 MB से छोटी PNG, JPEG या WebP फ़ोटो चुनें।', 'Location saved. You will get jobs near here.': 'लोकेशन सेव हुई। आपको यहां के पास के काम मिलेंगे।', 'Enter your name.': 'अपना नाम डालें।',
+  'Choose at least one trade.': 'कम से कम एक काम चुनें।', 'Enter your years of experience (0 to 60).': 'अनुभव के साल डालें (0 से 60)।', 'Share your current location so we can match you with nearby jobs.': 'अपनी मौजूदा लोकेशन दें ताकि हम पास के काम दिखा सकें।',
+  'Change photo': 'फ़ोटो बदलें', 'Add a photo': 'फ़ोटो जोड़ें', 'Your name': 'आपका नाम', 'Name customers will see': 'ग्राहकों को दिखने वाला नाम', 'Your trades': 'आपके काम', 'up to 4': 'अधिकतम 4', 'The first trade you pick is your main one.': 'पहला चुना हुआ काम आपका मुख्य काम होगा।',
+  'Years of experience': 'अनुभव (साल)', 'Minimum charge (₹)': 'न्यूनतम चार्ज (₹)', 'Shown to customers': 'ग्राहकों को दिखेगा', 'About you': 'आपके बारे में', 'Tell customers about your skills and experience': 'ग्राहकों को अपने हुनर और अनुभव के बारे में बताएं',
+  'Your work area': 'आपका काम का इलाका', 'We use your location to match you with jobs within 10 km. It updates automatically while you are online.': 'हम आपकी लोकेशन से 10 किमी के अंदर के काम दिखाते हैं। ऑनलाइन रहने पर यह अपने आप अपडेट होती है।',
+  'Update my location': 'मेरी लोकेशन अपडेट करें', 'Profile updated': 'प्रोफ़ाइल अपडेट हुई', 'KaamSetu user': 'कामसेतु यूज़र', '{n} ratings': '{n} रेटिंग', 'Jobs done': 'पूरे काम', 'Close editor': 'एडिटर बंद करें', 'Edit profile': 'प्रोफ़ाइल बदलें',
+  'Save changes': 'बदलाव सेव करें', 'Add your name': 'अपना नाम जोड़ें', 'About KaamSetu': 'कामसेतु के बारे में', 'Your phone number is shared with the other person only while a job is active.': 'आपका फ़ोन नंबर दूसरे व्यक्ति को सिर्फ़ काम चालू रहने तक दिखता है।', 'Log out': 'लॉग आउट',
+  'Ramesh is on the way': 'रमेश रास्ते में हैं',
+};
+export default hi;
