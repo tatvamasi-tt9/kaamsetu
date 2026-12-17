@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import AddressSearch from '../../components/map/AddressSearch';
 import MapView from '../../components/map/MapView';
 import MapScreen from '../../components/map/MapScreen';
 import { Badge, Button, Icon, IconButton, Notice, cx } from '../../components/ui';
@@ -216,12 +217,18 @@ export default function Book() {
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('Job location')}</p>
               {locMode === 'other' ? (
-                <input
+                <AddressSearch
+                  className="mt-1.5"
                   value={address}
-                  onChange={(e) => { setCustomAddressTouched(true); setAddress(e.target.value); }}
-                  maxLength={240}
-                  placeholder={t('Enter address or drag the map pin')}
-                  className="mt-1 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm font-medium outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+                  onChange={(val) => { setCustomAddressTouched(true); setAddress(val); }}
+                  onSelect={(item) => {
+                    skipGeocode.current = true;
+                    setCustomAddressTouched(true);
+                    setAddress(item.short);
+                    setPos({ lat: item.lat, lng: item.lng });
+                    setFocus({ lat: item.lat, lng: item.lng, zoom: 16, key: Date.now() });
+                  }}
+                  placeholder={t('Search area, street, city or PIN…')}
                 />
               ) : (
                 <p className="mt-0.5 line-clamp-2 min-h-[1.25rem] text-[15px] font-semibold leading-snug">

@@ -128,5 +128,9 @@ const hi = {
   'Other address': 'अन्य पता', 'Detecting…': 'खोज रहे हैं…',
   'Enter address or drag the map pin': 'पता लिखें या नक्शे पर पिन खिसकाएं',
   'Drag the map so the pin sits on the exact spot.': 'नक्शा खिसकाएं ताकि पिन बिल्कुल सही जगह पर रहे।',
+  'Search area, street, city or PIN…': 'इलाका, गली, शहर या पिन कोड खोजें…',
+  'Searching places…': 'जगहें खोज रहे हैं…',
+  Clear: 'साफ़ करें',
+  'Search your area or drag the map to pinpoint your exact location.': 'अपना इलाका खोजें या सही जगह पिन करने के लिए नक्शा खिसकाएं।',
 };
 export default hi;

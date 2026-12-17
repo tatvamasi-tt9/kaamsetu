@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LanguageToggle } from '../../components/AppShell';
+import AddressSearch from '../../components/map/AddressSearch';
 import MapView from '../../components/map/MapView';
 import { Button, Field, Logo, Notice, inputClass } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
@@ -128,18 +129,29 @@ export default function CustomerOnboarding() {
               />
             </Field>
 
-            <div className="rounded-2xl border border-line bg-paper p-3.5">
+            <div className="space-y-3 rounded-2xl border border-line bg-paper p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-bold">{t('Pin your address on map')}</p>
-                  <p className="text-xs text-muted">{t('Drag the map to pinpoint your exact location.')}</p>
+                  <p className="text-xs text-muted">{t('Search your area or drag the map to pinpoint your exact location.')}</p>
                 </div>
                 <Button type="button" variant="secondary" size="sm" loading={locating} onClick={detectLocation} icon="locate">
                   {t('Detect')}
                 </Button>
               </div>
-              {locMsg && <p className="mt-2 text-xs font-medium text-brand-700">{locMsg}</p>}
-              <div className="mt-3 h-48 overflow-hidden rounded-xl border border-line">
+              <AddressSearch
+                placeholder={t('Search area, street, city or PIN…')}
+                onSelect={(item) => {
+                  setLoc({ latitude: item.lat, longitude: item.lng });
+                  setFocus({ lat: item.lat, lng: item.lng, zoom: 16, key: Date.now() });
+                  if (!line.trim()) setLine(item.short);
+                  if (item.city) setCity(item.city);
+                  if (item.pincode) setPincode(item.pincode);
+                  setLocMsg(t('Location detected. Drag the map to fine-tune the pin.'));
+                }}
+              />
+              {locMsg && <p className="text-xs font-medium text-brand-700">{locMsg}</p>}
+              <div className="h-48 overflow-hidden rounded-xl border border-line">
                 <MapView
                   className="h-full"
                   center={[initialLoc.latitude, initialLoc.longitude]}
