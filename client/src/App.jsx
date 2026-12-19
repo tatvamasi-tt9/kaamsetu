@@ -11,6 +11,7 @@ const Book = lazy(() => import('./pages/customer/Book'));
 const CustomerOnboarding = lazy(() => import('./pages/customer/Onboarding'));
 const Trip = lazy(() => import('./pages/customer/Trip'));
 const Activity = lazy(() => import('./pages/customer/Activity'));
+const CustomerSettings = lazy(() => import('./pages/customer/Settings'));
 const Account = lazy(() => import('./pages/Account'));
 const WorkerLayout = lazy(() => import('./pages/worker/WorkerLayout'));
 const WorkerHome = lazy(() => import('./pages/worker/Home'));
@@ -63,6 +64,7 @@ export default function App() {
             <Route path="trip/:jobId" element={<Trip />} />
             <Route path="activity" element={<Activity />} />
             <Route path="profile" element={<Account />} />
+            <Route path="settings" element={<CustomerSettings />} />
           </Route>
         </Route>
 

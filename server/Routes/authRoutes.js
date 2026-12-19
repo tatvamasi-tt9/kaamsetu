@@ -1,8 +1,10 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const router = express.Router();
-const { login, logout, authenticate, serializeUser } = require('../Controllers/authController');
+const { login, logout, authenticate, serializeUser, COOKIE_OPTIONS } = require('../Controllers/authController');
 const { validLat, validLng } = require('../Services/geo');
+const { ACTIVE_STATUSES } = require('../constants');
+const Job = require('../Models/job');
 const User = require('../Models/User');
 const Worker = require('../Models/Worker');
 
@@ -73,6 +75,17 @@ router.patch('/profile', authenticate, async (req, res) => {
   if (!user) return res.status(404).json({ success: false, message: 'User not found' });
   if (user.role === 'worker') await Worker.updateOne({ userId: user._id }, { $set: { name } });
   return res.status(200).json({ success: true, user: await serializeUser(user) });
+});
+
+router.delete('/account', authenticate, async (req, res) => {
+  const activeJob = await Job.exists({ userId: req.user.id, status: { $in: ACTIVE_STATUSES } });
+  if (activeJob) {
+    return res.status(409).json({ success: false, message: 'Finish or cancel your active request before deleting your account' });
+  }
+  await Worker.deleteOne({ userId: req.user.id });
+  await User.findByIdAndDelete(req.user.id);
+  res.clearCookie('token', { httpOnly: true, secure: COOKIE_OPTIONS.secure, sameSite: COOKIE_OPTIONS.sameSite });
+  return res.status(200).json({ success: true, message: 'Account deleted' });
 });
 
 module.exports = router;

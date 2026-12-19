@@ -132,5 +132,10 @@ const hi = {
   'Searching places…': 'जगहें खोज रहे हैं…',
   Clear: 'साफ़ करें',
   'Search your area or drag the map to pinpoint your exact location.': 'अपना इलाका खोजें या सही जगह पिन करने के लिए नक्शा खिसकाएं।',
+  Settings: 'सेटिंग्स', 'General settings': 'सामान्य सेटिंग्स', Others: 'अन्य',
+  'Saved address details': 'सेव किया गया पता', 'Manage profile, language & account': 'प्रोफ़ाइल, भाषा और खाता संभालें',
+  'Delete account': 'खाता हटाएं', 'Delete your account?': 'क्या आप अपना खाता हटाना चाहते हैं?',
+  'This permanently deletes your profile and saved address. You will be logged out.': 'इससे आपकी प्रोफ़ाइल और सेव किया पता हमेशा के लिए हट जाएगा और आप लॉग आउट हो जाएंगे।',
+  'Yes, delete account': 'हां, खाता हटाएं', 'Account deleted': 'खाता हटा दिया गया',
 };
 export default hi;
