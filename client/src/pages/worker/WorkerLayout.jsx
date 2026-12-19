@@ -11,6 +11,7 @@ const TABS = [
   { to: '/worker', label: 'Home', icon: 'home', end: true },
   { to: '/worker/jobs', label: 'Jobs', icon: 'list' },
   { to: '/worker/earnings', label: 'Earnings', icon: 'wallet' },
+  { to: '/worker/subscription', label: 'Subscription', icon: 'crown' },
   { to: '/worker/profile', label: 'Profile', icon: 'user' },
 ];
 

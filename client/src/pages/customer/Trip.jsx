@@ -187,7 +187,10 @@ function WorkerCard({ worker, onChat, unread, phone, showChat }) {
     <div className="flex items-center gap-3">
       <Avatar name={worker.name} src={worker.profilePhoto} size={56} />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-base font-bold">{worker.name}</p>
+        <p className="flex items-center gap-1.5 truncate text-base font-bold">
+          <span className="truncate">{worker.name}</span>
+          {worker.isPro && <Badge tone="accent" className="shrink-0 px-2 py-0 text-[11px]">Pro</Badge>}
+        </p>
         <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted">
           <Stars value={worker.rating} /><span>·</span><span>{worker.completedJobs === 1 ? t('{n} job', { n: 1 }) : t('{n} jobs', { n: worker.completedJobs })}</span><span>·</span><span>{t(worker.category)}</span>
         </p>

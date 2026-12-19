@@ -5,6 +5,7 @@ const config = require('../config');
 const realtime = require('./realtime');
 const { offerView } = require('./serializers');
 const { pushJobUpdate } = require('./jobEvents');
+const { canDeliverLead, isProActive, recordLeadDeliveries } = require('./subscription');
 const { ASSIGNED_STATUSES } = require('../constants');
 
 const { offerTtlMs, searchWindowMs, waveSize, radiusKm, retryDelayMs } = config.dispatch;
@@ -38,9 +39,11 @@ async function findCandidates(job) {
       },
     },
   }, { $limit: 40 }]);
+  const now = new Date();
   return rows
-    .filter((w) => realtime.isWorkerOnline(w.userId))
-    .map((w) => ({ worker: w, km: w.distanceMeters / 1000 }));
+    .filter((w) => realtime.isWorkerOnline(w.userId) && canDeliverLead(w, now))
+    .map((w) => ({ worker: w, km: w.distanceMeters / 1000, pro: isProActive(w, now) }))
+    .sort((a, b) => (Number(b.pro) - Number(a.pro)) || (a.km - b.km));
 }
 
 function closeOffers(workers, jobId, reason) {
@@ -91,8 +94,12 @@ async function tick(jobId) {
   job.dispatch.offeredTo = picked.map((p) => p.worker._id);
   job.dispatch.expiresAt = expiresAt;
   const known = new Set(notified);
+  const newFreeIds = picked
+    .filter((p) => !known.has(String(p.worker._id)) && !p.pro)
+    .map((p) => p.worker._id);
   picked.forEach((p) => { if (!known.has(String(p.worker._id))) job.notifiedWorkers.push(p.worker._id); });
   await job.save();
+  if (newFreeIds.length) await recordLeadDeliveries(newFreeIds);
 
   picked.forEach(({ worker, km }) => realtime.toWorker(worker.userId, 'offer:new', { offer: offerView(job, km, expiresAt) }));
   await pushJobUpdate(job);

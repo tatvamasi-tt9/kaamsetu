@@ -1,4 +1,5 @@
 const { distanceKm, etaMinutes } = require('./geo');
+const { isProActive } = require('./subscription');
 
 const PHONE_VISIBLE = ['on_the_way', 'arrived', 'in_progress', 'completed'];
 
@@ -14,6 +15,7 @@ const workerCard = (worker, phone) => worker && ({
   experienceYears: worker.experienceYears,
   startingPrice: worker.startingPrice,
   bio: worker.bio,
+  isPro: isProActive(worker),
   ...(phone ? { phone } : {}),
 });
 

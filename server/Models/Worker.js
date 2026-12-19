@@ -70,6 +70,38 @@ const WorkerSchema = new mongoose.Schema({
     default: '',
     maxlength: 400
   },
+  subscription: {
+    plan: {
+      type: String,
+      enum: ['free', 'pro'],
+      default: 'free',
+      index: true
+    },
+    status: {
+      type: String,
+      enum: ['active', 'expired'],
+      default: 'active'
+    },
+    startedAt: {
+      type: Date,
+      default: null
+    },
+    expiresAt: {
+      type: Date,
+      default: null
+    }
+  },
+  leadUsage: {
+    month: {
+      type: String,
+      default: ''
+    },
+    count: {
+      type: Number,
+      min: 0,
+      default: 0
+    }
+  },
   location: {
     type: {
       type: String,

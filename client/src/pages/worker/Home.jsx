@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import MapView from '../../components/map/MapView';
 import MapScreen from '../../components/map/MapScreen';
 import ChatSheet from '../../components/Chat';
@@ -7,7 +8,7 @@ import { useDesk } from '../../context/DeskContext';
 import { useToast } from '../../context/ToastContext';
 import { api } from '../../lib/api';
 import { WORKER_CANCEL_REASONS, categoryById } from '../../lib/constants';
-import { formatKm, formatTime, mmss, rupees } from '../../lib/format';
+import { formatDate, formatKm, formatTime, mmss, rupees } from '../../lib/format';
 import { haversineKm, mapsDirectionsUrl } from '../../lib/geo';
 import { useI18n } from '../../lib/i18n';
 
@@ -53,8 +54,8 @@ export default function WorkerHome() {
 }
 
 function Idle({ online }) {
-  const { t } = useI18n();
-  const { goOnline, toggling, ready, connection } = useDesk();
+  const { t, lang } = useI18n();
+  const { goOnline, toggling, ready, connection, subscription } = useDesk();
   const [stats, setStats] = useState(null);
   useEffect(() => { api.get('/workers/earnings').then(setStats).catch(() => {}); }, []);
 
@@ -83,6 +84,31 @@ function Idle({ online }) {
         <Card className="p-3.5 shadow-none"><p className="text-xs font-semibold text-muted">{t('Today')}</p><p className="mt-0.5 text-2xl font-extrabold tabular">{stats ? rupees(stats.today.amount) : '—'}</p></Card>
         <Card className="p-3.5 shadow-none"><p className="text-xs font-semibold text-muted">{t('Jobs today')}</p><p className="mt-0.5 text-2xl font-extrabold tabular">{stats ? stats.today.jobs : '—'}</p></Card>
       </div>
+      {subscription && (
+        <Card className="mt-3 flex items-center justify-between gap-3 p-3.5 shadow-none">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-xl', subscription.isPro ? 'bg-saffron-100 text-[#8a5a00]' : 'bg-sand text-ink-2')}>
+              <Icon name="crown" size={18} />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold">
+                {subscription.isPro ? t('Pro Plan') : t('Free Plan')}
+                <span className="ml-1.5 text-xs font-semibold text-muted">
+                  {subscription.isPro
+                    ? (subscription.expiresAt ? `· ${t('Valid until {date}', { date: formatDate(subscription.expiresAt, lang) })}` : '')
+                    : `· ${subscription.leadsUsed}/${subscription.monthlyLeadLimit} ${t('leads')}`}
+                </span>
+              </p>
+              {!subscription.isPro && subscription.leadsRemaining === 0 && (
+                <p className="text-xs font-semibold text-danger">{t('Monthly limit reached')}</p>
+              )}
+            </div>
+          </div>
+          <Link to="/worker/subscription" className="shrink-0 rounded-xl bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 hover:bg-brand-100">
+            {subscription.isPro ? t('Manage') : t('Upgrade')}
+          </Link>
+        </Card>
+      )}
     </div>
   );
 }

@@ -17,6 +17,7 @@ const WorkerLayout = lazy(() => import('./pages/worker/WorkerLayout'));
 const WorkerHome = lazy(() => import('./pages/worker/Home'));
 const WorkerJobs = lazy(() => import('./pages/worker/Jobs'));
 const Earnings = lazy(() => import('./pages/worker/Earnings'));
+const WorkerSubscription = lazy(() => import('./pages/worker/Subscription'));
 const Onboarding = lazy(() => import('./pages/worker/Onboarding'));
 
 export function FullScreenLoader() {
@@ -74,6 +75,7 @@ export default function App() {
             <Route index element={<WorkerHome />} />
             <Route path="jobs" element={<WorkerJobs />} />
             <Route path="earnings" element={<Earnings />} />
+            <Route path="subscription" element={<WorkerSubscription />} />
             <Route path="profile" element={<Account />} />
           </Route>
         </Route>

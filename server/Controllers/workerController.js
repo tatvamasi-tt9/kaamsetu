@@ -7,6 +7,7 @@ const dispatcher = require('../Services/dispatcher');
 const { hydrate, pushJobUpdate, workerPayload } = require('../Services/jobEvents');
 const { offerView, workerView } = require('../Services/serializers');
 const { distanceKm, validLat, validLng } = require('../Services/geo');
+const { syncSubscriptionState, formatSummary, getSubscriptionDetails, activateProSubscription } = require('../Services/subscription');
 const { serializeUser } = require('./authController');
 const { CATEGORIES, ASSIGNED_STATUSES } = require('../constants');
 
@@ -19,13 +20,14 @@ const IST_TZ = 'Asia/Kolkata';
 
 // Everything the worker app needs to restore its screen after a reload.
 const getDesk = async (req, res) => {
-  const w = req.worker;
+  const w = await syncSubscriptionState(req.worker);
   const activeJob = await Job.findOne({ assignedWorker: w._id, $or: [{ status: { $in: ASSIGNED_STATUSES } }, { status: 'completed', paymentStatus: { $ne: 'paid' } }] }).sort({ createdAt: -1 });
   const pending = await Job.find({ status: 'searching', 'dispatch.offeredTo': w._id, 'dispatch.expiresAt': { $gt: new Date() } });
   return res.json({
     success: true,
     isAvailable: w.isAvailable,
     location: { latitude: w.location.coordinates[1], longitude: w.location.coordinates[0] },
+    subscription: formatSummary(w),
     activeJob: activeJob ? workerPayload(await hydrate(activeJob)) : null,
     offers: pending.map((job) => offerView(job, distanceKm(w.location.coordinates[1], w.location.coordinates[0], job.location.latitude, job.location.longitude), job.dispatch.expiresAt)),
   });
@@ -246,4 +248,20 @@ const getWorker = async (req, res) => {
   return res.json({ success: true, worker });
 };
 
-module.exports = { getDesk, setAvailability, respondToOffer, advanceJob, collectCash, cancelAssigned, getJobs, getEarnings, completeOnboarding, updateProfile, getWorker };
+const getSubscription = async (req, res) => {
+  const details = await getSubscriptionDetails(req.worker);
+  return res.json({ success: true, ...details });
+};
+
+const subscribeToPlan = async (req, res) => {
+  const planId = String(req.body?.plan || 'pro').toLowerCase();
+  if (planId !== 'pro') return fail(res, 400, 'Select the Pro plan to upgrade');
+  const result = await activateProSubscription(req.worker, { paymentMethod: 'simulated' });
+  return res.status(200).json({ success: true, message: 'Pro subscription activated', ...result });
+};
+
+module.exports = {
+  getDesk, setAvailability, respondToOffer, advanceJob, collectCash, cancelAssigned,
+  getJobs, getEarnings, completeOnboarding, updateProfile, getWorker,
+  getSubscription, subscribeToPlan,
+};

@@ -20,6 +20,7 @@ export function DeskProvider({ children }) {
   const [offers, setOffers] = useState([]);
   const [activeJob, setActiveJobState] = useState(null);
   const [position, setPosition] = useState(null);
+  const [subscription, setSubscription] = useState(null);
   const [unread, setUnread] = useState(0);
   const [toggling, setToggling] = useState(false);
   const chatOpen = useRef(false);
@@ -35,6 +36,7 @@ export function DeskProvider({ children }) {
       setActiveJob(d.activeJob);
       setOffers(d.offers.filter((o) => new Date(o.expiresAt) > Date.now()));
       setPosition((p) => p || d.location);
+      if (d.subscription) setSubscription(d.subscription);
     } catch (e) {
       toast.error(e.message);
     } finally {
@@ -145,9 +147,9 @@ export function DeskProvider({ children }) {
   const setChatOpen = useCallback((open) => { chatOpen.current = open; if (open) setUnread(0); }, []);
 
   const value = useMemo(() => ({
-    ready, online, toggling, goOnline, offers, activeJob, position, accept, decline, advance, collectCash, cancelJob,
+    ready, online, toggling, goOnline, offers, activeJob, position, subscription, setSubscription, accept, decline, advance, collectCash, cancelJob,
     unread, setChatOpen, connection: status,
-  }), [ready, online, toggling, goOnline, offers, activeJob, position, accept, decline, advance, collectCash, cancelJob, unread, setChatOpen, status]);
+  }), [ready, online, toggling, goOnline, offers, activeJob, position, subscription, accept, decline, advance, collectCash, cancelJob, unread, setChatOpen, status]);
 
   return <DeskContext.Provider value={value}>{children}</DeskContext.Provider>;
 }

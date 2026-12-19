@@ -11,6 +11,8 @@ router.patch('/availability', authenticate, requireWorker, c.setAvailability);
 router.patch('/profile', authenticate, requireWorker, c.updateProfile);
 router.get('/earnings', authenticate, requireWorker, c.getEarnings);
 router.get('/jobs', authenticate, requireWorker, c.getJobs);
+router.get('/subscription', authenticate, requireWorker, c.getSubscription);
+router.post('/subscription/subscribe', authenticate, requireWorker, c.subscribeToPlan);
 router.post('/offers/:jobId/accept', authenticate, requireWorker, c.respondToOffer('accept'));
 router.post('/offers/:jobId/decline', authenticate, requireWorker, c.respondToOffer('decline'));
 router.patch('/jobs/:jobId/advance', authenticate, requireWorker, c.advanceJob);
